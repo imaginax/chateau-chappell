@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.env
+*.pem
+create_github_repo.py
+create_repo.py
+get_gh_token.py
+get_gh_token_from_bsm.py
+get_github_token.py
+list_projects.py
+list_secrets.py
