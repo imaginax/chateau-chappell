@@ -8,6 +8,7 @@ import { FamilyMemberList } from "@/components/FamilyMemberList";
 import { IngredientList } from "@/components/IngredientList";
 import { AddIngredientForm } from "@/components/AddIngredientForm";
 import { GenerateRecipeButton } from "@/components/GenerateRecipeButton";
+import { SavedRecipes } from "@/components/SavedRecipes";
 
 export default function Home() {
   return (
@@ -26,6 +27,7 @@ export default function Home() {
       </div>
       <GenerateRecipeButton />
       <FilterBar />
+      <SavedRecipes />
       <RecipeGrid />
       <Footer />
     </div>

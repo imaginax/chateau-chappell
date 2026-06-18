@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { GeneratedRecipe, GeneratedRecipeDisplay } from "./GeneratedRecipeDisplay";
 
 interface IngredientItem {
@@ -20,6 +20,21 @@ export function GenerateRecipeButton() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [recipe, setRecipe] = useState<GeneratedRecipe | null>(null);
+  const [savedRecipeIds, setSavedRecipeIds] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("saved-recipes");
+      if (raw) {
+        const savedRecipes: any[] = JSON.parse(raw);
+        setSavedRecipeIds(new Set(savedRecipes.map((r: any) => r.id)));
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const isRecipeSaved = recipe ? savedRecipeIds.has(recipe.id) : false;
 
   const generateRecipe = async () => {
     // Read ingredients from localStorage
@@ -79,7 +94,7 @@ export function GenerateRecipeButton() {
         return;
       }
 
-      setRecipe(data);
+      setRecipe({ ...data, id: Date.now().toString() });
     } catch (err) {
       setError("Failed to connect to the recipe generator. Please try again.");
     } finally {
@@ -90,6 +105,33 @@ export function GenerateRecipeButton() {
   const handleClose = () => {
     setRecipe(null);
     setError(null);
+  };
+
+  const handleSave = (recipeToSave: GeneratedRecipe) => {
+    const STORAGE_KEY = "saved-recipes";
+    let savedRecipes: any[] = [];
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        savedRecipes = JSON.parse(raw);
+      }
+    } catch {
+      // ignore
+    }
+    const exists = savedRecipes.some((r: any) => r.id === recipeToSave.id);
+    if (exists) {
+      savedRecipes = savedRecipes.filter((r: any) => r.id !== recipeToSave.id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedRecipes));
+    } else {
+      savedRecipes.push(recipeToSave);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedRecipes));
+    }
+    setSavedRecipeIds((prev) => {
+      const next = new Set(prev);
+      if (exists) next.delete(recipeToSave.id);
+      else next.add(recipeToSave.id);
+      return next;
+    });
   };
 
   return (
@@ -120,7 +162,12 @@ export function GenerateRecipeButton() {
       )}
 
       {recipe && (
-        <GeneratedRecipeDisplay recipe={recipe} onClose={handleClose} />
+        <GeneratedRecipeDisplay
+          recipe={recipe}
+          onClose={handleClose}
+          onSave={handleSave}
+          isSaved={isRecipeSaved}
+        />
       )}
     </div>
   );

@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 export interface GeneratedRecipe {
+  id: string;
   title: string;
   description?: string;
   ingredients: Array<{ name: string; quantity: string }>;
@@ -15,6 +16,8 @@ export interface GeneratedRecipe {
 interface GeneratedRecipeDisplayProps {
   recipe: GeneratedRecipe;
   onClose: () => void;
+  onSave: (recipe: GeneratedRecipe) => void;
+  isSaved: boolean;
 }
 
 const difficultyColors: Record<string, string> = {
@@ -26,6 +29,8 @@ const difficultyColors: Record<string, string> = {
 export function GeneratedRecipeDisplay({
   recipe,
   onClose,
+  onSave,
+  isSaved,
 }: GeneratedRecipeDisplayProps) {
   const [expanded, setExpanded] = useState(false);
 
@@ -44,6 +49,13 @@ export function GeneratedRecipeDisplay({
             <p className="generated-recipe-description">{recipe.description}</p>
           )}
         </div>
+
+        <button
+          className={`save-recipe-btn ${isSaved ? "saved" : ""}`}
+          onClick={() => onSave(recipe)}
+        >
+          {isSaved ? "❤️ Saved" : "🤍 Save Recipe"}
+        </button>
 
         <div className="generated-recipe-meta">
           <span className="meta-item">

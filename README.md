@@ -8,6 +8,8 @@ Cook smarter with your ingredients. Generate recipes tailored to your pantry and
 - **Family preferences** — Set allergies, dislikes, and favorites for family members
 - **Recipe generation** — Generate recipes based on your ingredients and family preferences using a local LLM
 - **Recipe browsing** — Browse curated recipe cards with category, cook time, and difficulty ratings
+- **Save recipes** — Save both curated and generated recipes to localStorage for quick access later
+- **Recipe detail pages** — Click on any recipe card to view full ingredients and instructions, or generate a custom variant based on that recipe
 
 ## Tech Stack
 
@@ -43,6 +45,36 @@ Cook smarter with your ingredients. Generate recipes tailored to your pantry and
    ```
    npm run dev
    ```
+
+## Save Recipes
+
+Save both curated and generated recipes for quick access later. Recipes are stored in your browser's localStorage.
+
+### How to save a recipe
+
+1. **Curated recipes**: Navigate to any recipe's detail page and click the **"Save Recipe"** button (🤍 Save Recipe). The button will turn to **"Saved"** (❤️ Saved) when the recipe is saved.
+
+2. **Generated recipes**: After generating a recipe via the "Generate a custom recipe based on this" button, a modal will appear with the generated recipe. Click the **"Save Recipe"** button in the modal to save it.
+
+### Viewing saved recipes
+
+Saved recipes appear in a **"Saved Recipes"** section on the home page, below the Generate Recipe button and above the recipe grid. Each saved recipe card shows:
+- Title, cook time, servings, and difficulty
+- Ingredients list
+- First 3 instruction steps (click **"Show More"** to expand)
+- **"Delete"** button to remove the recipe
+
+### Saving again
+
+Click the save button again on a saved recipe to un-save it (remove it from your saved list).
+
+### Cross-tab sync
+
+Saved recipes are automatically synced across browser tabs via the `storage` event and a custom `savedRecipesChanged` event.
+
+## Recipe Detail Pages
+
+Click on any recipe card to view its full ingredients and instructions. From the detail page, you can also generate a custom recipe variant based on that recipe by clicking the **"Generate a custom recipe based on this"** button.
 
 ## API
 
